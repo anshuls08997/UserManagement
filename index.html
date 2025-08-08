@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Management (CRUD)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>User Management</h1>
+    <button id="addUserBtn" class="btn btn-primary">Add New User</button>
+    
+    <div class="form-container" id="userFormContainer">
+      <form id="userForm">
+        <input type="hidden" id="userId">
+        <div class="form-group">
+            <label for="name">Name*</label>
+            <input type="text" id="name" required minlength="2" maxlength="50" pattern="[a-zA-Z\s]+">
+            <div class="invalid-message">Please enter a valid name (2-50 letters)</div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email*</label>
+          <input type="email" id="email" required>
+        </div>
+        <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" pattern="[\d\s\+\-\(\)]{7,15}">
+            <div class="invalid-message">Please enter a valid phone number (7-15 digits)</div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Save</button>
+          <button type="button" id="cancelBtn" class="btn btn-secondary">Cancel</button>
+        </div>
+      </form>
+    </div>
+    
+    <div class="users-table">
+      <table id="usersTable">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="usersTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-spinner"></div>
+    <div class="loading-message" id="loadingMessage">Loading...</div>
+  </div>
+
+  <script src="db.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
